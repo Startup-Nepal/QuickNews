@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useAuth } from '@/contexts/AuthContext'
 import {
@@ -114,7 +114,7 @@ const EditProfileForm = ({
   )
 }
 
-const ProfilePage = () => {
+const ProfilePageContent = () => {
   const { user, loading, logout } = useAuth()
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -453,6 +453,20 @@ const ProfilePage = () => {
         </div>
       </main>
     </div>
+  )
+}
+
+const ProfilePage = () => {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#0c0202] flex items-center justify-center">
+          <Loader2 className="w-10 h-10 text-rose-500 animate-spin" />
+        </div>
+      }
+    >
+      <ProfilePageContent />
+    </Suspense>
   )
 }
 
