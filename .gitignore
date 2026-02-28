@@ -46,6 +46,10 @@ yarn-error.log*
 # Turbo
 .turbo/
 
-
-#.env - news_env api's and other codes
-.env/
+# Python virtual environments
+news_env/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
