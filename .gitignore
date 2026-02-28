@@ -50,6 +50,15 @@ yarn-error.log*
 news_env/
 venv/
 .venv/
+ISM_ENV/
+env/
 __pycache__/
 *.py[cod]
 *$py.class
+
+# Large files and logs
+*.log
+*.zip
+*.tar.gz
+*.7z
+.DS_Store
